@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 LED Control</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 2em; }
+  button, input { font-size: 1.2em; margin: 0.5em; }
+  input[type=range] { width: 80%; }
+</style>
+</head>
+<body>
+<h1>ESP32 LED Controller</h1>
+
+<div>
+  <button onclick="sendMode('off')">OFF</button>
+  <button onclick="sendMode('1')">MODE 1</button>
+  <button onclick="sendMode('2')">MODE 2</button>
+</div>
+
+<div>
+  <label>PWM Brightness:</label><br>
+  <input type="range" min="0" max="255" value="0" id="pwmSlider" onchange="sendPWM(this.value)">
+</div>
+
+<script>
+  const ESP_IP = location.hostname; // Assumes ESP32 serves the page
+
+  function sendMode(mode) {
+    fetch(`http://${ESP_IP}/mode/${mode}`)
+      .then(res => console.log('Mode changed:', mode));
+  }
+
+  function sendPWM(value) {
+    fetch(`http://${ESP_IP}/pwm?value=${value}`)
+      .then(res => console.log('PWM set to', value));
+  }
+</script>
+</body>
+</html>

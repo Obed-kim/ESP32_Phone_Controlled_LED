@@ -1,1 +1,11 @@
+# Build output
+build/
 
+# ESP-IDF
+sdkconfig.old
+
+# VSCode
+.vscode/
+
+# Logs & temp files
+*.log
